@@ -43,7 +43,9 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+    "Sales Invoice": "public/js/sales_invoice.js"
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -149,23 +151,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"stocksense.tasks.all"
-# 	],
-# 	"daily": [
-# 		"stocksense.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"stocksense.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"stocksense.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"stocksense.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"stocksense.recommendation.precompute_matrices"
+	]
+}
 
 # Testing
 # -------
@@ -183,9 +173,9 @@ app_license = "mit"
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "stocksense.event.get_events"
-# }
+override_whitelisted_methods = {
+	"erpnext.controllers.queries.item_query": "stocksense.recommendation.item_link_query"
+}
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
